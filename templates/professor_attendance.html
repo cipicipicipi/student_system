@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Attendance — Smart University{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-end mb-3">
+  <div>
+    <h2 class="fw-bold mb-0">Attendance</h2>
+    <div class="text-muted">{{ course.name }} · {{ session.session_date }}</div>
+  </div>
+  <a class="btn btn-outline-primary" href="{{ url_for('professor_course', course_id=course.id) }}">Back</a>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0" style="border-radius:18px;">
+      <div class="card-body">
+        <h5 class="fw-bold mb-2">Session</h5>
+        <div class="text-muted mb-2">Topic: <b>{{ session.topic or "Regular class" }}</b></div>
+
+        {% if session.status == "open" %}
+          <div class="alert alert-success" style="border-radius:14px;">
+            <div class="fw-semibold">Check-in code</div>
+            <div style="font-size:1.6rem; font-weight:900; letter-spacing:0.15em;">
+              {{ session.checkin_code }}
+            </div>
+            <div class="small text-muted">Students enter this on their dashboard.</div>
+          </div>
+        {% else %}
+          <div class="alert alert-secondary" style="border-radius:14px;">
+            Published (read-only for students).
+          </div>
+        {% endif %}
+
+        <div class="d-grid gap-2">
+          <form method="post" action="{{ url_for('professor_attendance_save', session_id=session.id) }}">
+            <button class="btn btn-primary w-100" type="submit">Save attendance</button>
+          </form>
+
+          {% if session.status == "open" %}
+          <form method="post" action="{{ url_for('professor_attendance_publish', session_id=session.id) }}">
+            <button class="btn btn-success w-100" type="submit">Publish for students</button>
+          </form>
+          {% endif %}
+        </div>
+
+        <div class="text-muted small mt-2">
+          Status meanings: Present, Absent, Late, Excused.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0" style="border-radius:18px;">
+      <div class="card-body">
+        <h5 class="fw-bold mb-2">Students</h5>
+        <form method="post" action="{{ url_for('professor_attendance_save', session_id=session.id) }}">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Email</th>
+                  <th style="width:240px;">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for s in students %}
+                <tr>
+                  <td class="fw-semibold">{{ s.username }}</td>
+                  <td class="text-muted">{{ s.email }}</td>
+                  <td>
+                    <select class="form-select" name="status_{{ s.attendance_id }}">
+                      <option value="present" {% if s.status == "present" %}selected{% endif %}>Present</option>
+                      <option value="absent" {% if s.status == "absent" %}selected{% endif %}>Absent</option>
+                      <option value="late" {% if s.status == "late" %}selected{% endif %}>Late</option>
+                      <option value="excused" {% if s.status == "excused" %}selected{% endif %}>Excused</option>
+                    </select>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn btn-primary" type="submit">Save</button>
+            {% if session.status == "open" %}
+              <form method="post" action="{{ url_for('professor_attendance_publish', session_id=session.id) }}">
+                <button class="btn btn-success" type="submit">Publish</button>
+              </form>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

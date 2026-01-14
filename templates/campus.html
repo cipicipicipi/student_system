@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Campus — Smart University{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="su-hero shadow-sm">
+      <div class="su-badge">CAMPUS LIFE</div>
+      <h1 class="fw-bold mb-2">Everything you need, one campus.</h1>
+      <p class="text-muted">
+        From study spaces to student support, Smart University is built to help you succeed.
+      </p>
+
+      <div class="su-grid mt-3">
+        {% for s in services %}
+        <div class="su-mini-card">
+          <div class="su-mini-title">{{ s.title }}</div>
+          <div class="text-muted">{{ s.text }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="su-side shadow-sm">
+      <div class="fw-bold mb-2">Today on Campus</div>
+
+      <div class="su-announce mb-2">
+        <div class="su-tag">Library</div>
+        <div class="fw-semibold">Quiet Study Zones</div>
+        <div class="text-muted small">New silent spaces available on Floors 2–3.</div>
+      </div>
+
+      <div class="su-announce mb-2">
+        <div class="su-tag">Student Services</div>
+        <div class="fw-semibold">Advising Slots Open</div>
+        <div class="text-muted small">Book a 20-minute session for course planning.</div>
+      </div>
+
+      <div class="su-announce">
+        <div class="su-tag">Clubs</div>
+        <div class="fw-semibold">Join a Community</div>
+        <div class="text-muted small">Tech, arts, sports, volunteering — something for everyone.</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Professor Dashboard — Smart University{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-end mb-3">
+  <div>
+    <h2 class="fw-bold mb-0">Professor Dashboard</h2>
+    <div class="text-muted">Faculty: {{ faculty.name }}</div>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0" style="border-radius:18px;">
+  <div class="card-body">
+    <h5 class="fw-bold mb-2">Choose courses you teach</h5>
+    <p class="text-muted mb-3">Students are assigned automatically when you teach a course.</p>
+
+    <div class="list-group">
+      {% for c in courses %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold">{{ c.name }}</div>
+            <div class="small text-muted">
+              {% if c.taken_by and not c.is_mine %}
+                Taught by: {{ c.taken_by }}
+              {% elif c.is_mine %}
+                You teach this course
+              {% else %}
+                Available
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            {% if c.is_mine %}
+              <a class="btn btn-sm btn-primary" href="{{ url_for('professor_course', course_id=c.id) }}">Gradebook</a>
+            {% elif c.taken_by %}
+              <button class="btn btn-sm btn-outline-secondary" disabled>Taken</button>
+            {% else %}
+              <form method="post" action="{{ url_for('professor_teach') }}">
+                <input type="hidden" name="course_id" value="{{ c.id }}">
+                <button class="btn btn-sm btn-success" type="submit">Teach</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

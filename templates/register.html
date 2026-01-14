@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Create account — Smart University{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="su-auth-card shadow-sm">
+      <div class="su-auth-header">
+        <div class="su-auth-kicker">Smart University</div>
+        <h1 class="su-auth-title">Create your account</h1>
+        <p class="su-auth-subtitle">Choose your role and faculty to get started.</p>
+      </div>
+
+      <form method="post" class="row g-3 su-auth-form">
+        <div class="col-md-6">
+          <label class="form-label">Role</label>
+          <select class="form-select form-select-lg" name="role" required>
+            <option value="student" selected>Student</option>
+            <option value="professor">Professor</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Faculty</label>
+          <select class="form-select form-select-lg" name="faculty_id" required>
+            {% for f in faculties %}
+              <option value="{{ f.id }}">{{ f.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Username</label>
+          <input class="form-control form-control-lg" name="username" required>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input class="form-control form-control-lg" type="email" name="email" required>
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label">Password</label>
+          <input class="form-control form-control-lg" type="password" name="password" required>
+        </div>
+
+        <div class="col-12">
+          <button class="btn btn-primary btn-lg w-100" type="submit">Create account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

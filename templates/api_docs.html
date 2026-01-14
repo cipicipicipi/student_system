@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}API — Smart University{% endblock %}
+{% block content %}
+<div class="su-hero shadow-sm">
+  <h2 class="fw-bold mb-2">Smart University REST API</h2>
+  <p class="text-muted">
+    This project includes Flask REST endpoints (as required by the “REST API using Python Flask” option).
+  </p>
+
+  <div class="su-divider"></div>
+
+  <div class="su-mini-card mb-2">
+    <div class="su-mini-title">GET /api/faculties</div>
+    <div class="text-muted">Returns all faculties.</div>
+  </div>
+
+  <div class="su-mini-card mb-2">
+    <div class="su-mini-title">GET /api/courses/&lt;faculty_id&gt;</div>
+    <div class="text-muted">Returns all courses for a faculty.</div>
+  </div>
+
+  <div class="su-mini-card">
+    <div class="su-mini-title">GET /api/me</div>
+    <div class="text-muted">Returns your user info (requires login).</div>
+  </div>
+</div>
+{% endblock %}

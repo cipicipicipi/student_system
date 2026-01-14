@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Smart University{% endblock %}
+
+{% block content %}
+<div class="row g-4 align-items-stretch">
+  <div class="col-lg-7">
+    <div class="su-hero shadow-sm h-100">
+      <div class="su-badge">SMART UNIVERSITY</div>
+      <h1 class="display-6 fw-bold mb-2">Welcome to Smart University</h1>
+      <p class="lead text-muted mb-4">
+        A modern campus portal where students track courses and results, and professors manage teaching and grading.
+      </p>
+
+      <div class="su-grid">
+        <div class="su-mini-card">
+          <div class="su-mini-title">Student Portal</div>
+          <div class="text-muted">View faculty, courses, assigned professors, and your grades.</div>
+        </div>
+        <div class="su-mini-card">
+          <div class="su-mini-title">Faculty Portal</div>
+          <div class="text-muted">Choose courses to teach and grade students assigned to you.</div>
+        </div>
+        <div class="su-mini-card">
+          <div class="su-mini-title">Campus Services</div>
+          <div class="text-muted">Library resources, support services, and student life updates.</div>
+        </div>
+        <div class="su-mini-card">
+          <div class="su-mini-title">Events & Opportunities</div>
+          <div class="text-muted">Workshops, career fairs, lectures, and research programs.</div>
+        </div>
+      </div>
+
+      <div class="text-muted mt-3">
+        Use the top bar to log in or create an account.
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="su-side shadow-sm h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <h5 class="fw-bold mb-1">Campus Updates</h5>
+          <div class="text-muted">Announcements from across the university</div>
+        </div>
+        <div class="su-chip">This week</div>
+      </div>
+
+      <div class="su-announcements mt-3">
+        {% for a in announcements %}
+        <div class="su-announce">
+          <div class="su-tag">{{ a.tag }}</div>
+          <div class="fw-semibold">{{ a.title }}</div>
+          <div class="text-muted small">{{ a.text }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="su-divider"></div>
+
+      <div class="fw-bold mb-2">Upcoming Events</div>
+      <div class="su-events">
+        {% for e in events %}
+        <div class="su-event">
+          <div class="su-day">{{ e.day }}</div>
+          <div>
+            <div class="fw-semibold">{{ e.title }}</div>
+            <div class="text-muted small">{{ e.place }} · {{ e.time }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

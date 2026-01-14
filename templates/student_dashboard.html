@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard — Smart University{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-end mb-3">
+  <div>
+    <h2 class="fw-bold mb-0">Student Dashboard</h2>
+    <div class="text-muted">Faculty: {{ faculty.name }}</div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0" style="border-radius:18px;">
+      <div class="card-body">
+        <h5 class="fw-bold mb-2">Attendance Check-in</h5>
+        <p class="text-muted mb-3">If your professor started attendance, enter the code shown in class.</p>
+
+        <form method="post" action="{{ url_for('student_checkin') }}" class="d-flex gap-2">
+          <input class="form-control" name="code" placeholder="Enter code (e.g., 9K3F2)" required>
+          <button class="btn btn-primary" type="submit">Check in</button>
+        </form>
+
+        <div class="text-muted small mt-2">
+          Tip: codes expire after a short time.
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-3" style="border-radius:18px;">
+      <div class="card-body">
+        <h5 class="fw-bold mb-2">Attendance Overview</h5>
+        <div class="list-group">
+          {% for a in attendance_summary %}
+          <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+             href="{{ url_for('student_attendance', course_id=a.course_id) }}">
+            <div>
+              <div class="fw-semibold">{{ a.course_name }}</div>
+              <div class="small text-muted">
+                Sessions published: {{ a.published_sessions }} · Present-like: {{ a.present_like }}
+              </div>
+            </div>
+            <span class="badge text-bg-primary">{{ a.percent }}%</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0" style="border-radius:18px;">
+      <div class="card-body">
+        <h5 class="fw-bold mb-2">Courses & Grades</h5>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Professor</th>
+                <th style="width:160px;">Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in rows %}
+              <tr>
+                <td class="fw-semibold">{{ r.course_name }}</td>
+                <td>
+                  {% if r.professor_name %}
+                    {{ r.professor_name }}
+                  {% else %}
+                    <span class="badge text-bg-secondary">Not assigned yet</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if r.grade is none %}
+                    <span class="badge text-bg-secondary">Not graded</span>
+                  {% else %}
+                    <span class="badge text-bg-success">{{ r.grade }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
